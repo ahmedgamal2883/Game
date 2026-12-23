@@ -83,9 +83,12 @@ nav [aria-current=true], .slots [aria-pressed=true], .hours [aria-pressed=true],
 /* what you are holding */
 #ring { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 3; pointer-events: none; }
 #ring::before { content: ""; position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: -50% -50%; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(26, 36, 50, .28), inset 0 0 0 1px rgba(26, 36, 50, .16); }
-#knob { position: absolute; left: calc(var(--r) * .707); top: calc(var(--r) * .707); width: 48px; height: 48px; translate: -50% -50%; display: grid; place-items: center; pointer-events: auto; touch-action: none; cursor: grab; color: #1a2432; }
-#knob::before { content: ""; position: absolute; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px -2px rgba(16, 28, 52, .5); }
-#knob svg { position: relative; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#ring button { position: absolute; left: 0; top: 0; width: 46px; height: 46px; display: grid; place-items: center; pointer-events: auto; touch-action: none; cursor: grab; color: #1a2432; } #ring button:active { cursor: grabbing; }
+#ring button::before { content: ""; position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px -2px rgba(16, 28, 52, .5); transition: transform .14s var(--ease), background .14s; }
+#ring button.held::before { transform: scale(1.18); background: #1a2432; } #ring button.held { color: #fff; } #ring.on button:not(.held), #ring.on button span { visibility: hidden; }
+#ring svg { position: relative; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#ring span { display: none; } #ring .new span { display: block; position: absolute; top: 41px; padding: 1px 8px; border-radius: 9px; background: #fff; font-size: 13.5px; font-weight: 600; line-height: 18px; box-shadow: 0 3px 8px -3px rgba(16, 28, 52, .5); }
+#deg { position: absolute; left: 0; top: 0; padding: 4px 11px; border-radius: 13px; background: #1a2432; color: #fff; font-size: 16px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #strip { transition: opacity .25s; }
 @media (max-width: 899px) { #strip { height: 196px; display: flex; flex-direction: column; justify-content: flex-end; } .shelf #strip { justify-content: space-between; } .meet #strip { height: auto; } .shelfrow { min-height: 96px; } }
 .land { display: flex; justify-content: center; align-items: center; gap: 10px; } .land .shelfrow { padding: 2px 0 4px; flex: none; } .hours { display: grid; grid-template-columns: 1fr 1fr; } .hours button { height: 44px; padding: 0 11px; font-size: 15.5px; color: var(--ink2); pointer-events: auto; } .hours [aria-pressed=true] { color: var(--ink); } .carrying #strip, .carrying nav { opacity: .28; } .carrying #strip.bin { opacity: 1; }
@@ -131,3 +134,5 @@ dialog .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px
   .shelf #strip .row { flex-wrap: wrap; justify-content: center; overflow: visible; padding-inline: 0; } .shelf #strip .row > * { margin-inline: 0; }
   .shelf #strip .slots { order: -1; } .shelf #strip .slots[aria-label] { order: 2; } .land { flex-direction: column; } .hours { display: flex; } #selrow { order: 3; } .it { width: 112px; } .pic { --w: 112px; } .it::before { top: 84px; }
 }
+
+@media (max-width: 899px) { .tight { gap: 0; } .tight .wools { padding: 0; } .tight .wools button { width: 29px; } .tight .bare { padding: 0 6px; } }

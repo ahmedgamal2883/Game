@@ -18,6 +18,8 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="undo" viewBox="0 0 24 24"><path d="M8.500 5.500 4.500 9.500l4 4M5 9.500h9.200a5 5 0 0 1 0 10H10"/></symbol>
+<symbol id="size" viewBox="0 0 24 24"><path d="M7 7l10 10M7 12.500V7h5.500M17 11.500V17h-5.500"/></symbol>
+<symbol id="tilt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12c0 1.800 3.600 3.200 8 3.200s8-1.400 8-3.200M12 4c-1.800 0-3.200 3.600-3.200 8s1.400 8 3.200 8"/></symbol>
 <symbol id="turn" viewBox="0 0 24 24"><path d="M18.500 9.500A7 7 0 1 0 19 13M19 5v4.700h-4.700"/></symbol>
 <symbol id="son" viewBox="0 0 24 24"><path d="M4.500 9.800v4.400h3l4 3.600V6.200l-4 3.600ZM15 9.200a4 4 0 0 1 0 5.600M17.500 6.800a7.400 7.400 0 0 1 0 10.400"/></symbol>
 <symbol id="soff" viewBox="0 0 24 24"><path d="M4.500 9.800v4.400h3l4 3.600V6.200l-4 3.600ZM15.500 9.800l4.400 4.400M19.900 9.800l-4.400 4.400"/></symbol>
@@ -29,7 +31,7 @@
 <canvas id="still" aria-hidden="true" hidden></canvas>
 <canvas id="fall" aria-hidden="true"></canvas>
 <div id="veil"></div>
-<div id="ring" hidden><button id="knob" aria-label="Turn and resize"><svg><use href="#turn"/></svg></button></div>
+<div id="ring" hidden><button id="knob" aria-label="Turn. Arrow keys work too"><svg><use href="#turn"/></svg><span>Turn</span></button><button id="kSize" aria-label="Size. Arrow keys work too"><svg><use href="#size"/></svg><span>Size</span></button><button id="kTilt" aria-label="Tilt towards any side. Arrow keys work too"><svg><use href="#tilt"/></svg><span>Tilt</span></button><output id="deg" hidden></output></div>
 
 <header>
   <div class="lead"><h1>Snowfellow</h1><div class="icons left"><button id="bFind"><svg><use href="#look"/></svg><span>Find</span></button><button id="bYard"><svg><use href="#men"/></svg><span>My snowmen</span></button></div></div>
