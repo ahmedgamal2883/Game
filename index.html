@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snowfellow</title>
+<meta name="description" content="Roll the snow, build him, dress him, then send him to a friend to finish.">
+<meta property="og:type" content="website"><meta property="og:title" content="Snowfellow"><meta property="og:description" content="Roll the snow, build him, dress him, then send him to a friend to finish."><meta property="og:image" content="https://ahmedgamal2883.github.io/Game/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://ahmedgamal2883.github.io/Game/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6cfc3"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&family=Gochi+Hand&family=Aref+Ruqaa&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="world.js"><link rel="modulepreload" href="gear.js"><link rel="modulepreload" href="share.js"><link rel="modulepreload" href="main.js">
+<link rel="preload" as="image" href="shelf-a.webp" fetchpriority="high"><link rel="preload" as="image" href="trees.webp">
+<script>try{if(JSON.parse(localStorage.getItem("snowfellow4")).hour>17.2)document.documentElement.className="night"}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M8.500 5.500 4.500 9.500l4 4M5 9.500h9.200a5 5 0 0 1 0 10H10"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M18.500 9.500A7 7 0 1 0 19 13M19 5v4.700h-4.700"/></symbol>
+<symbol id="son" viewBox="0 0 24 24"><path d="M4.500 9.800v4.400h3l4 3.600V6.200l-4 3.600ZM15 9.200a4 4 0 0 1 0 5.600M17.500 6.800a7.400 7.400 0 0 1 0 10.400"/></symbol>
+<symbol id="soff" viewBox="0 0 24 24"><path d="M4.500 9.800v4.400h3l4 3.600V6.200l-4 3.600ZM15.500 9.800l4.400 4.400M19.900 9.800l-4.400 4.400"/></symbol>
+<symbol id="shut" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+<symbol id="look" viewBox="0 0 24 24"><path d="M15.300 15.300 20 20M10.700 17a6.300 6.300 0 1 0 0-12.600 6.300 6.300 0 0 0 0 12.600Z"/></symbol>
+<symbol id="men" viewBox="0 0 24 24"><path d="M12 11.300a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM8.900 11.200a5 5 0 1 0 6.200 0M4 9.500l3.200 3M20 9.500l-3.200 3"/></symbol>
+</defs></svg>
+<canvas id="view" tabindex="0" aria-label="A snowy field. Drag to look around, or push the snowball."></canvas>
+<canvas id="still" aria-hidden="true" hidden></canvas>
+<canvas id="fall" aria-hidden="true"></canvas>
+<div id="veil"></div>
+<div id="ring" hidden><button id="knob" aria-label="Turn and resize"><svg><use href="#turn"/></svg></button></div>
+
+<header>
+  <div class="lead"><h1>Snowfellow</h1><div class="icons left"><button id="bFind"><svg><use href="#look"/></svg><span>Find</span></button><button id="bYard"><svg><use href="#men"/></svg><span>My snowmen</span></button></div></div>
+  <div id="sky" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="7" aria-valuemax="22" aria-valuenow="15">
+    <svg viewBox="0 0 168 50" aria-hidden="true"><path id="arc" d="M10 40Q84 -14 158 40"/><path id="arcOn" d="M10 40Q84 -14 158 40"/></svg><i id="orb"></i><output id="clock">15:12</output>
+  </div>
+  <div class="icons"><button id="bUndo" aria-label="Undo"><svg><use href="#undo"/></svg></button><button id="bSound" aria-label="Sound" aria-pressed="true"><svg><use href="#son"/></svg></button></div>
+</header>
+
+<p id="say" class="on" role="status" aria-live="polite">The snow is settling</p>
+
+<div id="nudge" role="status" hidden></div>
+
+<footer>
+  <div id="strip"></div>
+  <nav aria-label="What to do">
+    <button data-m="roll" aria-current="true"><i class="ballp"></i>Roll</button>
+    <button data-m="dress"><i class="nv" style="--c:0"></i>Dress</button>
+    <button data-m="draw"><i class="nv" style="--c:1"></i>Draw</button>
+    <button data-m="scene"><i class="nv" style="--c:2"></i>Scene</button>
+    <button data-m="play"><i class="nv" style="--c:3"></i>Play</button>
+    <button data-m="share"><i class="nv" style="--c:4"></i>Share</button>
+  </nav>
+</footer>
+
+<div id="flash"></div>
+<dialog id="print" aria-label="Your photograph"><img id="shot" alt="Photograph of your snowman"><div class="acts"><button id="save" class="solid">Save the photograph</button><button id="pass" class="bare">Send him to a friend</button><button id="back" class="bare">Back to the field</button></div><p id="note" role="status" aria-live="polite"></p></dialog>
+<dialog id="find" class="sheet" aria-label="Find anything" tabindex="-1">
+  <div class="top"><label for="q"><svg><use href="#look"/></svg></label><input id="q" type="search" autocomplete="off" enterkeyhint="go" placeholder="Hat, lights, dance, night" aria-label="Find anything"><button data-shut aria-label="Close"><svg><use href="#shut"/></svg></button></div>
+  <div id="hits"></div>
+</dialog>
+<dialog id="yard" class="sheet" aria-labelledby="yardT">
+  <div class="top"><h2 id="yardT">My snowmen</h2><button data-shut aria-label="Close"><svg><use href="#shut"/></svg></button></div>
+  <div class="body"><div id="plots"></div><button id="bNew" class="solid">Start another snowman</button>
+  <form id="open"><label for="code">Were you sent one? Paste the message here.</label><div><input id="code" autocomplete="off" placeholder="Paste the link"><button class="bare">Open him</button></div><p id="codeNote" role="status"></p></form></div>
+</dialog>
+<dialog id="send" class="sheet" aria-labelledby="sendT">
+  <div class="top"><h2 id="sendT">Send him to a friend</h2><button data-shut aria-label="Close"><svg><use href="#shut"/></svg></button></div>
+  <form id="sendF" class="body"><canvas id="card" width="360" height="450" aria-hidden="true"></canvas>
+    <div><p>They open the link, watch him get dressed, add their own part and send him back. The one here stays as you left him.</p>
+    <label for="who">Your name</label><input id="who" maxlength="18" autocomplete="given-name" placeholder="So they know who sent him">
+    <label for="ask">What is left for them to do?</label><input id="ask" maxlength="90" autocomplete="off" placeholder="Anything you like"><div id="asks"><button type="button">Give him a hat</button><button type="button">Draw his scarf</button><button type="button">Write his letter</button></div>
+    <button id="bCopy" class="solid">Copy the link</button><p id="sent" role="status" aria-live="polite"></p><textarea id="link" rows="3" readonly hidden aria-label="The message to send"></textarea>
+    <div id="inC" hidden><p>Your friend can open him once this page is shared with them.</p><claude-share></claude-share></div></div>
+  </form>
+</dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>
