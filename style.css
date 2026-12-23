@@ -23,8 +23,8 @@ header { position: fixed; inset: 0 0 auto; display: grid; grid-template-columns:
 header > * { pointer-events: auto; }
 h1 { font: 500 19px/44px "Funnel Display", system-ui, sans-serif; letter-spacing: -.01em; margin: 0; pointer-events: none; }
 .lead { display: flex; align-items: flex-start; gap: 22px; pointer-events: none; } .icons { justify-self: end; display: flex; gap: 2px; margin-right: -10px; pointer-events: auto; } .icons.left { margin: 0 0 0 -10px; }
-.icons span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.icons button { width: 44px; height: 44px; display: grid; place-items: center; }
+.icons span { font-size: 13px; line-height: 14px; font-weight: 500; } .icons .wide { display: none; }
+.icons button { width: 47px; height: 52px; display: grid; justify-items: center; align-content: center; gap: 2px; }
 .icons button:disabled { opacity: .35; cursor: default; }
 .icons svg, .top svg, #nudge svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -87,7 +87,7 @@ nav [aria-current=true], .slots [aria-pressed=true], .hours [aria-pressed=true],
 #ring button::before { content: ""; position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px -2px rgba(16, 28, 52, .5); transition: transform .14s var(--ease), background .14s; }
 #ring button.held::before { transform: scale(1.18); background: #1a2432; } #ring button.held { color: #fff; } #ring.on button:not(.held), #ring.on button span { visibility: hidden; }
 #ring svg { position: relative; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#ring span { display: none; } #ring .new span { display: block; position: absolute; top: 41px; padding: 1px 8px; border-radius: 9px; background: #fff; font-size: 13.5px; font-weight: 600; line-height: 18px; box-shadow: 0 3px 8px -3px rgba(16, 28, 52, .5); }
+#ring span { position: absolute; top: 41px; padding: 1px 8px; border-radius: 9px; background: #fff; font-size: 13.5px; font-weight: 600; line-height: 18px; box-shadow: 0 3px 8px -3px rgba(16, 28, 52, .5); }
 #deg { position: absolute; left: 0; top: 0; padding: 4px 11px; border-radius: 13px; background: #1a2432; color: #fff; font-size: 16px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #strip { transition: opacity .25s; }
 @media (max-width: 899px) { #strip { height: 196px; display: flex; flex-direction: column; justify-content: flex-end; } .shelf #strip { justify-content: space-between; } .meet #strip { height: auto; } .shelfrow { min-height: 96px; } }
@@ -120,7 +120,7 @@ dialog[open] { animation: develop .9s var(--ease); } @keyframes develop { from {
 dialog .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 18px; color: #fff; } dialog .solid { background: #fff; color: #1a2432; } #note { color: #fff; min-height: 22px; margin: 6px 0 0; font-size: 15px; }
 #off { position: fixed; z-index: 9; margin: 0; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; font-size: 18px; background: #e6edf5; }
 
-@media (min-width: 760px) { header { padding: 22px 32px 0; } h1 { font-size: 23px; } #say { top: 112px; font-size: 36px; } .it { width: 104px; } .pic { --w: 100px; } .it::before { top: 75px; } footer { padding-bottom: 12px; } nav { width: 480px; } nav button { height: 78px; font-size: 16.5px; } .nv { width: 52px; height: 47px; background-size: 260px 47px; background-position-x: calc(var(--c) * -52px); } .ballp { width: 32px; height: 32px; margin-bottom: 8px; } #nudge { top: 106px; } .lead .icons { margin: 0; } .lead .icons button { width: auto; grid-auto-flow: column; gap: 7px; padding: 0 9px; font-size: 16px; } .lead .icons span { position: static; width: auto; height: auto; clip-path: none; } #veil { height: 300px; } }
+@media (min-width: 760px) { header { padding: 22px 32px 0; } h1 { font-size: 23px; } #say { top: 112px; font-size: 36px; } .it { width: 104px; } .pic { --w: 100px; } .it::before { top: 75px; } footer { padding-bottom: 12px; } nav { width: 480px; } nav button { height: 78px; font-size: 16.5px; } .nv { width: 52px; height: 47px; background-size: 260px 47px; background-position-x: calc(var(--c) * -52px); } .ballp { width: 32px; height: 32px; margin-bottom: 8px; } #nudge { top: 106px; } .lead .icons { margin: 0; } .icons button { width: auto; height: 44px; grid-auto-flow: column; align-items: center; gap: 7px; padding: 0 9px; } .icons span { font-size: 16px; line-height: 20px; } .icons .wide { display: block; } .icons .slim { display: none; } #veil { height: 300px; } }
 @media (max-width: 759px) { h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } header { padding-inline: 14px; } }
 @media (max-width: 359px) { nav button { font-size: 14.5px; } #sky { transform: scale(.88); margin: 0 -10px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -135,4 +135,7 @@ dialog .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px
   .shelf #strip .slots { order: -1; } .shelf #strip .slots[aria-label] { order: 2; } .land { flex-direction: column; } .hours { display: flex; } #selrow { order: 3; } .it { width: 112px; } .pic { --w: 112px; } .it::before { top: 84px; }
 }
 
-@media (max-width: 899px) { .tight { gap: 0; } .tight .wools { padding: 0; } .tight .wools button { width: 29px; } .tight .bare { padding: 0 6px; } }
+@media (max-width: 899px) { .tight { gap: 0; } .tight .wools { padding: 0 4px; } .tight .wools button { width: 29px; } .tight .bare { padding: 0 6px; } }
+/* at night a dark thing sits in a pool of light, so coal can still be seen */
+.night .it::before { top: 4px; left: 50%; translate: -50% 0; width: 84px; height: 68px; border-radius: 50%; background: radial-gradient(closest-side, rgba(196, 214, 246, .5), rgba(196, 214, 246, .22) 55%, rgba(196, 214, 246, 0)); z-index: -1; } .night .it { isolation: isolate; } .night #hits .it::before { top: 2px; width: 78px; height: 64px; }
+@media (min-width: 1100px) { .night #strip .it::before { width: 112px; height: 92px; } }

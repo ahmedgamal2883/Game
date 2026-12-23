@@ -34,11 +34,11 @@
 <div id="ring" hidden><button id="knob" aria-label="Turn. Arrow keys work too"><svg><use href="#turn"/></svg><span>Turn</span></button><button id="kSize" aria-label="Size. Arrow keys work too"><svg><use href="#size"/></svg><span>Size</span></button><button id="kTilt" aria-label="Tilt towards any side. Arrow keys work too"><svg><use href="#tilt"/></svg><span>Tilt</span></button><output id="deg" hidden></output></div>
 
 <header>
-  <div class="lead"><h1>Snowfellow</h1><div class="icons left"><button id="bFind"><svg><use href="#look"/></svg><span>Find</span></button><button id="bYard"><svg><use href="#men"/></svg><span>My snowmen</span></button></div></div>
+  <div class="lead"><h1>Snowfellow</h1><div class="icons left"><button id="bFind"><svg><use href="#look"/></svg><span>Find</span></button><button id="bYard" aria-label="My snowmen"><svg><use href="#men"/></svg><span class="wide">My snowmen</span><span class="slim">Mine</span></button></div></div>
   <div id="sky" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="7" aria-valuemax="22" aria-valuenow="15">
     <svg viewBox="0 0 168 50" aria-hidden="true"><path id="arc" d="M10 40Q84 -14 158 40"/><path id="arcOn" d="M10 40Q84 -14 158 40"/></svg><i id="orb"></i><output id="clock">15:12</output>
   </div>
-  <div class="icons"><button id="bUndo" aria-label="Undo"><svg><use href="#undo"/></svg></button><button id="bSound" aria-label="Sound" aria-pressed="true"><svg><use href="#son"/></svg></button></div>
+  <div class="icons"><button id="bUndo" aria-label="Undo"><svg><use href="#undo"/></svg><span>Undo</span></button><button id="bSound" aria-label="Sound" aria-pressed="true"><svg><use href="#son"/></svg><span>Sound</span></button></div>
 </header>
 
 <p id="say" class="on" role="status" aria-live="polite">The snow is settling</p>
