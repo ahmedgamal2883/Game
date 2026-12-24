@@ -1,7 +1,7 @@
 // A whole snowman folded into a link: no server, nothing stored anywhere but the link itself.
 // Everything read back is clamped, because a link can come from anyone.
-import { THREE, SnowBall } from './world.js';
-import { GEAR, STEP } from './gear.js';
+import { THREE, SnowBall } from './world.js?v=10';
+import { GEAR, STEP } from './gear.js?v=10';
 // These lists are part of the format: add new names at the end, never reorder.
 const KEYS = ['bobble', 'topper', 'bowler', 'bucket', 'paper', 'wreath', 'muffs', 'scarf', 'snood', 'bow', 'coal', 'button', 'sloe', 'carrot', 'clementine', 'cone', 'smile', 'specs', 'twig', 'fork', 'cane', 'lantern', 'broom', 'sparkler', 'holly', 'brow', 'tache', 'mitten', 'letter', 'sign', 'robin', 'gift', 'mug', 'tree'];
 const KINDS = ['yarn', 'band', 'fir', 'lights', 'pebble'], TAU = Math.PI * 2, f3 = x => +x.toFixed(3), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

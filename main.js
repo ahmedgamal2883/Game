@@ -1,6 +1,6 @@
-import { THREE, U, makeWorld, SnowBall, REGION, vnJS, onSnow } from './world.js';
-import { GEAR, SLOTS, WOOL, SHELF, SHELF2, SHELF_COLS, HAND, Strand, STEP, strandOf, tractor, merge, pebble, stickQ, setLow, solid } from './gear.js';
-import { pack, unpack, OTTO } from './share.js';
+import { THREE, U, makeWorld, SnowBall, REGION, vnJS, onSnow } from './world.js?v=10';
+import { GEAR, SLOTS, WOOL, SHELF, SHELF2, SHELF_COLS, HAND, Strand, STEP, strandOf, tractor, merge, pebble, stickQ, setLow, solid } from './gear.js?v=10';
+import { pack, unpack, OTTO } from './share.js?v=10';
 const $ = id => document.getElementById(id), view = $('view'), root = document.documentElement, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, damp = (k, dt) => 1 - Math.exp(-k * dt), f3 = x => +x.toFixed(3);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touchy = matchMedia('(pointer:coarse)').matches, phone = touchy || innerWidth < 700, KEY = 'snowfellow4';
 setLow(phone);

@@ -1,6 +1,6 @@
 // The field: light, sky, trees and a snow surface that can be carved.
 // Speed comes from baking: relief, shade and soft shadows are worked out once into a texture and only redone where the snow changes.
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from './vendor/three.module.min.js?v=10';
 export { THREE };
 export const REGION = 14; // metres of snow that can be carved
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

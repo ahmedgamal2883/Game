@@ -1,5 +1,5 @@
 // Everything he can wear or hold, modelled in code with real-world materials.
-import { THREE, mulberry, vnJS } from './world.js';
+import { THREE, mulberry, vnJS } from './world.js?v=10';
 let LOW = false; export const setLow = v => LOW = v;
 const SHEEN = ['sheen', 'sheenRoughness', 'sheenColor', 'clearcoat', 'clearcoatRoughness'];
 /* full cloth model on computers; on phones a plain one with a soft lit edge that costs almost nothing */

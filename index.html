@@ -155,7 +155,7 @@ dialog .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px
 
 .hello .cta { flex-direction: column; gap: 2px; padding: 0; } #stuck { position: fixed; z-index: 10; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; font-size: 18px; background: #e6edf5; color: #1a2432; } #stuck button { height: 52px; padding: 0 30px; border-radius: 26px; background: #1a2432; color: #fff; }
 </style>
-<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="world.js"><link rel="modulepreload" href="gear.js"><link rel="modulepreload" href="share.js"><link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="vendor/three.module.min.js?v=10"><link rel="modulepreload" href="world.js?v=10"><link rel="modulepreload" href="gear.js?v=10"><link rel="modulepreload" href="share.js?v=10"><link rel="modulepreload" href="main.js?v=10">
 <link rel="preload" as="image" href="shelf-a.webp" fetchpriority="high"><link rel="preload" as="image" href="trees.webp">
 <script>try{if(JSON.parse(localStorage.getItem("snowfellow4")).hour>17.2)document.documentElement.className="night"}catch(e){}</script>
 </head>
@@ -223,6 +223,6 @@ dialog .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px
 </dialog>
 <script>function __stuck(t){if(document.getElementById("stuck"))return;var d=document.createElement("div");d.id="stuck";d.innerHTML="<div></div><button>Try again</button>";d.firstChild.textContent=t;d.lastChild.onclick=function(){location.reload()};document.body.appendChild(d)}</script>
 <noscript><div id="stuck">Turn on JavaScript to play in the snow.</div></noscript>
-<script type="module" src="main.js" onerror="__stuck('The snow did not arrive. Check your connection.')"></script>
+<script type="module" src="main.js?v=10" onerror="__stuck('The snow did not arrive. Check your connection.')"></script>
 </body>
 </html>
